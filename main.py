@@ -15,20 +15,12 @@ def main():
     try:
         while True:
             try:
-                print("0 degrees")
-                gate.set_gate_angle(0.0)
-                print(f"Open: {gate.gate_open} | Angle: {gate.gate_angle}")
-                time.sleep(2)
+                gate.update_gate()
 
-                print("90 degrees")
-                gate.set_gate_angle(90.0)
-                print(f"Open: {gate.gate_open} | Angle: {gate.gate_angle}")
-                time.sleep(2)
-
-                print("180 degrees")
-                gate.set_gate_angle(180.0)
-                print(f"Open: {gate.gate_open} | Angle: {gate.gate_angle}")
-                time.sleep(2)
+                print(
+                    f"Gate Open: {gate.gate_open} | "
+                    f"Angle: {gate.gate_angle}"
+                )
 
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
