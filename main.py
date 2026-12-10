@@ -15,6 +15,7 @@ def main():
     try:
         while True:
             try:
+                gate.update_gate()
                 gate.close_gate_override()
 
                 print(
