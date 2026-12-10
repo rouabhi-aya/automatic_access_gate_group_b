@@ -11,6 +11,8 @@ class AutomaticAccessGate:
     def __init__(self):
         GPIO.setmode(GPIO.BOARD)
 
+        GPIO.setmode(GPIO.BOARD)
+
         # PIR sensor
         GPIO.setup(13, GPIO.IN)
 
@@ -21,6 +23,9 @@ class AutomaticAccessGate:
 
         self.gate_angle = 0.0
         self.gate_open = False
+
+        # Pushbutton (manual override)
+        GPIO.setup(16, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
 
     def is_person_detected(self) -> bool:
         value = GPIO.input(13)
@@ -59,7 +64,8 @@ class AutomaticAccessGate:
             self.set_gate_angle(0.0)
 
     def close_gate_override(self) -> None:
-        pass
+        if GPIO.input(16) == GPIO.HIGH:
+            self.set_gate_angle(0.0)
 
     def cleanup(self) -> None:
         self.servo.stop()
