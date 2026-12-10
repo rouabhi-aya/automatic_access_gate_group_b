@@ -15,9 +15,20 @@ def main():
     try:
         while True:
             try:
-                detected = gate.is_person_detected()
+                print("0 degrees")
+                gate.set_gate_angle(0.0)
+                print(f"Open: {gate.gate_open} | Angle: {gate.gate_angle}")
+                time.sleep(2)
 
-                print(f"Motion detected: {detected}")
+                print("90 degrees")
+                gate.set_gate_angle(90.0)
+                print(f"Open: {gate.gate_open} | Angle: {gate.gate_angle}")
+                time.sleep(2)
+
+                print("180 degrees")
+                gate.set_gate_angle(180.0)
+                print(f"Open: {gate.gate_open} | Angle: {gate.gate_angle}")
+                time.sleep(2)
 
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
